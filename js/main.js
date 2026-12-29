@@ -14,6 +14,7 @@ import { initFaqBot } from './modules/faqBotUI.js';
 import {
   initAdvantagesTabs,
   initCapabilitiesExplorer,
+  initCertLightbox,
   initMilestones,
   renderBenefits,
   renderBusinessHours,
@@ -41,6 +42,7 @@ function updateDatabaseModePill(mode) {
 
 async function bootstrap() {
   initNavigation();
+  initCertLightbox();
   renderCoreValues();
   renderBenefits();
   renderCompliance();

@@ -268,6 +268,7 @@ export const SEED_SERVICES = Object.freeze([
       'Electronic calibration certificates with traceable measurement uncertainty',
       'Fast turnaround, rush options, and free pick-up/delivery in selected areas',
     ],
+    image_url: 'assets/images/services/calibration.jpg',
     sort_order: 1,
   },
   {
@@ -281,6 +282,7 @@ export const SEED_SERVICES = Object.freeze([
       'Expert model guidance aligned with your tolerance and scope needs',
       'Single-vendor convenience for procurement and metrology compliance',
     ],
+    image_url: 'assets/images/services/sales.jpg',
     sort_order: 2,
   },
   {
@@ -294,6 +296,7 @@ export const SEED_SERVICES = Object.freeze([
       'Post-repair functional check and recalibration workflow',
       'Extends instrument service life and reduces replacement downtime',
     ],
+    image_url: 'assets/images/services/repair.jpg',
     sort_order: 3,
   },
   {
@@ -307,6 +310,7 @@ export const SEED_SERVICES = Object.freeze([
       'Measurement uncertainty, instrument handling, and audit readiness',
       'Custom workshops and industry symposiums ("Educate, Enlighten, Empower")',
     ],
+    image_url: 'assets/images/services/training.jpg',
     sort_order: 4,
   },
 ]);
@@ -449,6 +453,7 @@ export const SEED_TEAM = Object.freeze([
     role: 'Chief Executive Officer & Co-Founder',
     department: 'executive',
     bio: 'Co-founded SONJU in 2009, steering national laboratory growth, ISO/IEC 17025 competence, and technical innovation.',
+    photo_url: '',
     sort_order: 1,
   },
   {
@@ -457,6 +462,7 @@ export const SEED_TEAM = Object.freeze([
     role: 'Chief Operating Officer & Co-Founder',
     department: 'executive',
     bio: 'Co-founded SONJU in 2009, championing operational discipline, people-centered leadership, and customer trust.',
+    photo_url: '',
     sort_order: 2,
   },
   {
@@ -465,6 +471,7 @@ export const SEED_TEAM = Object.freeze([
     role: 'Operations Manager',
     department: 'admin-leadership',
     bio: 'Leads day-to-day laboratory operations, turnaround efficiency, and multi-site service coordination.',
+    photo_url: 'assets/images/team/paul-danniel-aquino.jpg',
     sort_order: 1,
   },
   {
@@ -473,6 +480,7 @@ export const SEED_TEAM = Object.freeze([
     role: 'Admin Manager',
     department: 'admin-leadership',
     bio: 'Oversees administrative governance, client compliance documentation, and organizational support.',
+    photo_url: 'assets/images/team/rachel-manalo.jpg',
     sort_order: 2,
   },
   {
@@ -481,6 +489,7 @@ export const SEED_TEAM = Object.freeze([
     role: 'Admin Supervisor',
     department: 'admin-leadership',
     bio: 'Supervises scheduling workflows, customer communications, and administrative quality control.',
+    photo_url: 'assets/images/team/ma-florence-bautista.jpg',
     sort_order: 3,
   },
   {
@@ -489,6 +498,7 @@ export const SEED_TEAM = Object.freeze([
     role: 'Admin Assistant',
     department: 'admin-assistants',
     bio: 'Supports order processing, certificate handling, and client documentation accuracy.',
+    photo_url: 'assets/images/team/krizia-kerstin-visayana.jpg',
     sort_order: 1,
   },
   {
@@ -497,6 +507,7 @@ export const SEED_TEAM = Object.freeze([
     role: 'Admin Assistant',
     department: 'admin-assistants',
     bio: 'Coordinates logistics documentation, client records, and administrative operations.',
+    photo_url: 'assets/images/team/richmond-stephen-cabasa.jpg',
     sort_order: 2,
   },
   {
@@ -505,6 +516,7 @@ export const SEED_TEAM = Object.freeze([
     role: 'Service Counselor',
     department: 'service-counselors',
     bio: 'Guides clients through RFQs, calibration scheduling, and end-to-end service updates.',
+    photo_url: 'assets/images/team/editha-patron.jpg',
     sort_order: 1,
   },
   {
@@ -513,6 +525,7 @@ export const SEED_TEAM = Object.freeze([
     role: 'Service Counselor',
     department: 'service-counselors',
     bio: 'Handles client inquiries, quotations, and responsive turnaround coordination.',
+    photo_url: 'assets/images/team/pamela-ann-torres.jpg',
     sort_order: 2,
   },
   {
@@ -521,6 +534,7 @@ export const SEED_TEAM = Object.freeze([
     role: 'Service Counselor',
     department: 'service-counselors',
     bio: 'Ensures seamless customer communication from equipment intake through certificate release.',
+    photo_url: 'assets/images/team/nicole-tiamzon.jpg',
     sort_order: 3,
   },
 ]);

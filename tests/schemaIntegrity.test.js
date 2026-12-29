@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isSupabaseConfigured } from '../js/config.js';
 import { SUPABASE_CONFIG as EXAMPLE_CONFIG } from '../js/config.example.js';
+import { SEED_SERVICES, SEED_TEAM } from '../js/data/seedData.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -67,4 +68,21 @@ test('config guard: rejects empty or placeholder Supabase credentials and accept
     isSupabaseConfigured({ url: 'https://abc123.supabase.co', anonKey: 'eyJhbGciOiJIUzI1NiJ9.demo' }),
     true
   );
+});
+
+test('asset contract: every local image referenced in HTML and seedData exists on disk', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const htmlImages = [...html.matchAll(/assets\/images\/[a-zA-Z0-9_./-]+/g)].map((m) => m[0]);
+  const seedImages = [
+    ...SEED_SERVICES.map((s) => s.image_url).filter(Boolean),
+    ...SEED_TEAM.map((m) => m.photo_url).filter(Boolean),
+  ];
+  const allAssets = [...new Set([...htmlImages, ...seedImages])];
+  assert.ok(allAssets.length >= 16, `Expected at least 16 local image assets, found ${allAssets.length}`);
+
+  for (const rel of allAssets) {
+    const full = path.join(ROOT, rel);
+    assert.ok(fs.existsSync(full), `Missing local image asset: ${rel}`);
+    assert.ok(fs.statSync(full).size > 1000, `Image asset appears empty: ${rel}`);
+  }
 });

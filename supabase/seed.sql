@@ -7,7 +7,7 @@
 -- ----------------------------------------------------------------------------
 -- 1. Core Services
 -- ----------------------------------------------------------------------------
-INSERT INTO public.services (code, title, summary, highlights, sort_order) VALUES
+INSERT INTO public.services (code, title, summary, highlights, image_url, sort_order) VALUES
   (
     '01',
     'Calibration',
@@ -17,6 +17,7 @@ INSERT INTO public.services (code, title, summary, highlights, sort_order) VALUE
       'Electronic calibration certificates with traceable measurement uncertainty',
       'Fast turnaround, rush options, and free pick-up/delivery in selected areas'
     ],
+    'assets/images/services/calibration.jpg',
     1
   ),
   (
@@ -28,6 +29,7 @@ INSERT INTO public.services (code, title, summary, highlights, sort_order) VALUE
       'Expert model guidance aligned with your tolerance and scope needs',
       'Single-vendor convenience for procurement and metrology compliance'
     ],
+    'assets/images/services/sales.jpg',
     2
   ),
   (
@@ -39,6 +41,7 @@ INSERT INTO public.services (code, title, summary, highlights, sort_order) VALUE
       'Post-repair functional check and recalibration workflow',
       'Extends instrument service life and reduces replacement downtime'
     ],
+    'assets/images/services/repair.jpg',
     3
   ),
   (
@@ -50,12 +53,14 @@ INSERT INTO public.services (code, title, summary, highlights, sort_order) VALUE
       'Measurement uncertainty, instrument handling, and audit readiness',
       'Custom workshops and industry symposiums ("Educate, Enlighten, Empower")'
     ],
+    'assets/images/services/training.jpg',
     4
   )
 ON CONFLICT (code) DO UPDATE SET
   title = EXCLUDED.title,
   summary = EXCLUDED.summary,
   highlights = EXCLUDED.highlights,
+  image_url = EXCLUDED.image_url,
   sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
@@ -317,20 +322,21 @@ ON CONFLICT (year) DO UPDATE SET
 -- ----------------------------------------------------------------------------
 -- 4. Team & Admin Directory
 -- ----------------------------------------------------------------------------
-INSERT INTO public.team_members (full_name, role, department, bio, sort_order) VALUES
-  ('John Erwin Juson', 'Chief Executive Officer & Co-Founder', 'executive', 'Co-founded SONJU in 2009, steering national laboratory growth, ISO/IEC 17025 competence, and technical innovation.', 1),
-  ('Ma. Victoria Juson', 'Chief Operating Officer & Co-Founder', 'executive', 'Co-founded SONJU in 2009, championing operational discipline, people-centered leadership, and customer trust.', 2),
-  ('Paul Danniel Aquino', 'Operations Manager', 'admin-leadership', 'Leads day-to-day laboratory operations, turnaround efficiency, and multi-site service coordination.', 1),
-  ('Rachel Manalo', 'Admin Manager', 'admin-leadership', 'Oversees administrative governance, client compliance documentation, and organizational support.', 2),
-  ('Ma. Florence Bautista', 'Admin Supervisor', 'admin-leadership', 'Supervises scheduling workflows, customer communications, and administrative quality control.', 3),
-  ('Krizia Kerstin Visayana', 'Admin Assistant', 'admin-assistants', 'Supports order processing, certificate handling, and client documentation accuracy.', 1),
-  ('Richmond Stephen Cabasa', 'Admin Assistant', 'admin-assistants', 'Coordinates logistics documentation, client records, and administrative operations.', 2),
-  ('Editha Patron', 'Service Counselor', 'service-counselors', 'Guides clients through RFQs, calibration scheduling, and end-to-end service updates.', 1),
-  ('Pamela Ann Torres', 'Service Counselor', 'service-counselors', 'Handles client inquiries, quotations, and responsive turnaround coordination.', 2),
-  ('Nicole Tiamzon', 'Service Counselor', 'service-counselors', 'Ensures seamless customer communication from equipment intake through certificate release.', 3)
+INSERT INTO public.team_members (full_name, role, department, bio, photo_url, sort_order) VALUES
+  ('John Erwin Juson', 'Chief Executive Officer & Co-Founder', 'executive', 'Co-founded SONJU in 2009, steering national laboratory growth, ISO/IEC 17025 competence, and technical innovation.', '', 1),
+  ('Ma. Victoria Juson', 'Chief Operating Officer & Co-Founder', 'executive', 'Co-founded SONJU in 2009, championing operational discipline, people-centered leadership, and customer trust.', '', 2),
+  ('Paul Danniel Aquino', 'Operations Manager', 'admin-leadership', 'Leads day-to-day laboratory operations, turnaround efficiency, and multi-site service coordination.', 'assets/images/team/paul-danniel-aquino.jpg', 1),
+  ('Rachel Manalo', 'Admin Manager', 'admin-leadership', 'Oversees administrative governance, client compliance documentation, and organizational support.', 'assets/images/team/rachel-manalo.jpg', 2),
+  ('Ma. Florence Bautista', 'Admin Supervisor', 'admin-leadership', 'Supervises scheduling workflows, customer communications, and administrative quality control.', 'assets/images/team/ma-florence-bautista.jpg', 3),
+  ('Krizia Kerstin Visayana', 'Admin Assistant', 'admin-assistants', 'Supports order processing, certificate handling, and client documentation accuracy.', 'assets/images/team/krizia-kerstin-visayana.jpg', 1),
+  ('Richmond Stephen Cabasa', 'Admin Assistant', 'admin-assistants', 'Coordinates logistics documentation, client records, and administrative operations.', 'assets/images/team/richmond-stephen-cabasa.jpg', 2),
+  ('Editha Patron', 'Service Counselor', 'service-counselors', 'Guides clients through RFQs, calibration scheduling, and end-to-end service updates.', 'assets/images/team/editha-patron.jpg', 1),
+  ('Pamela Ann Torres', 'Service Counselor', 'service-counselors', 'Handles client inquiries, quotations, and responsive turnaround coordination.', 'assets/images/team/pamela-ann-torres.jpg', 2),
+  ('Nicole Tiamzon', 'Service Counselor', 'service-counselors', 'Ensures seamless customer communication from equipment intake through certificate release.', 'assets/images/team/nicole-tiamzon.jpg', 3)
 ON CONFLICT (full_name, role) DO UPDATE SET
   department = EXCLUDED.department,
   bio = EXCLUDED.bio,
+  photo_url = EXCLUDED.photo_url,
   sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------

@@ -97,27 +97,34 @@ export function renderServices(services, { onSelectService } = {}) {
     .map(
       (svc) => `
       <article class="service-card">
-        <div class="service-card__head">
-          <span class="service-card__code">${escapeHtml(svc.code)}</span>
-          <h3 class="service-card__title">${escapeHtml(svc.title)}</h3>
-        </div>
-        <p class="service-card__summary">${escapeHtml(svc.summary)}</p>
-        <ul class="service-card__list">
-          ${(svc.highlights || [])
-            .map(
-              (line) =>
-                `<li><span class="service-card__check" aria-hidden="true">✓</span><span>${escapeHtml(line)}</span></li>`
-            )
-            .join('')}
-        </ul>
-        <div class="service-card__footer">
-          <button
-            type="button"
-            class="btn btn--outline btn--sm"
-            data-request-service="${escapeHtml(svc.title)}"
-          >
-            Request ${escapeHtml(svc.title)} Quote →
-          </button>
+        ${
+          svc.image_url
+            ? `<div class="service-card__media"><img src="${escapeHtml(svc.image_url)}" alt="${escapeHtml(svc.title)} at SONJU Metrology Solutions" loading="lazy"></div>`
+            : ''
+        }
+        <div class="service-card__body">
+          <div class="service-card__head">
+            <span class="service-card__code">${escapeHtml(svc.code)}</span>
+            <h3 class="service-card__title">${escapeHtml(svc.title)}</h3>
+          </div>
+          <p class="service-card__summary">${escapeHtml(svc.summary)}</p>
+          <ul class="service-card__list">
+            ${(svc.highlights || [])
+              .map(
+                (line) =>
+                  `<li><span class="service-card__check" aria-hidden="true">✓</span><span>${escapeHtml(line)}</span></li>`
+              )
+              .join('')}
+          </ul>
+          <div class="service-card__footer">
+            <button
+              type="button"
+              class="btn btn--outline btn--sm"
+              data-request-service="${escapeHtml(svc.title)}"
+            >
+              Request ${escapeHtml(svc.title)} Quote →
+            </button>
+          </div>
         </div>
       </article>
     `
@@ -262,7 +269,13 @@ export function renderTeamDirectory(teamMembers) {
       .map(
         (m) => `
       <article class="team-card">
-        <div class="team-card__avatar" aria-hidden="true">${escapeHtml(getInitials(m.full_name))}</div>
+        <div class="team-card__avatar">
+          ${
+            m.photo_url
+              ? `<img src="${escapeHtml(m.photo_url)}" alt="Portrait of ${escapeHtml(m.full_name)}" loading="lazy">`
+              : `<span aria-hidden="true">${escapeHtml(getInitials(m.full_name))}</span>`
+          }
+        </div>
         <div>
           <h4 class="team-card__name">${escapeHtml(m.full_name)}</h4>
           <div class="team-card__role">${escapeHtml(m.role)}</div>
@@ -428,4 +441,41 @@ export function renderBusinessHours() {
   statusEl.className = `hours-box__status ${info.isOpen ? 'hours-box__status--open' : ''}`;
   statusEl.innerHTML = `<span class="hours-box__dot" aria-hidden="true"></span><span>${escapeHtml(info.statusLabel)}</span>`;
   scheduleEl.textContent = info.detailLabel;
+}
+
+export function initCertLightbox() {
+  const lightbox = document.getElementById('cert-lightbox');
+  const titleEl = document.getElementById('cert-lightbox-title');
+  const imgEl = document.getElementById('cert-lightbox-img');
+  const closeBtn = document.getElementById('cert-lightbox-close');
+  if (!lightbox || !titleEl || !imgEl || !closeBtn) return;
+
+  function open(src, title) {
+    imgEl.src = src;
+    imgEl.alt = title;
+    titleEl.textContent = title;
+    lightbox.hidden = false;
+    closeBtn.focus();
+  }
+
+  function close() {
+    lightbox.hidden = true;
+    imgEl.src = '';
+  }
+
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-cert-src]');
+    if (trigger) {
+      open(trigger.dataset.certSrc, trigger.dataset.certTitle || 'Certificate Preview');
+      return;
+    }
+    if (event.target === lightbox) {
+      close();
+    }
+  });
+
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !lightbox.hidden) close();
+  });
 }

@@ -25,7 +25,7 @@ import {
   validateSubscriberInput,
 } from '../utils/validators.js';
 
-export const DEMO_STORE_KEY = 'sonju_metrology_demo_db_v1';
+export const DEMO_STORE_KEY = 'sonju_metrology_demo_db_v2';
 export const UI_PREFS_KEY = 'sonju_metrology_ui_prefs_v1';
 
 export const DEFAULT_UI_PREFS = Object.freeze({

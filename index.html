@@ -31,13 +31,8 @@
   <header class="site-header">
     <div class="container site-header__bar">
       <a class="brand" href="#home" aria-label="SONJU Metrology Solutions Inc. Home">
-        <span class="brand__mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9.5" stroke="#4ADE80" stroke-width="1.6"/>
-            <path d="M12 2.5a4.75 4.75 0 0 1 0 9.5 4.75 4.75 0 0 0 0 9.5" stroke="#C6CECA" stroke-width="1.6"/>
-            <circle cx="12" cy="7.25" r="1.4" fill="#4ADE80"/>
-            <circle cx="12" cy="16.75" r="1.4" fill="#FFFFFF"/>
-          </svg>
+        <span class="brand__mark">
+          <img src="assets/images/sonju-logo.jpg" alt="SONJU Metrology Solutions logo">
         </span>
         <span class="brand__text">
           <span class="brand__name">SONJU Metrology</span>
@@ -152,13 +147,19 @@
             </div>
           </div>
 
-          <aside class="hero-card" aria-label="Laboratory Accreditation Telemetry">
-            <div class="hero-card__header">
-              <span class="hero-card__title">Accredited Laboratory Snapshot</span>
-              <span class="hero-card__status">
-                <span class="hero-card__pulse" aria-hidden="true"></span>
-                Active Scope
-              </span>
+          <aside class="hero-card" aria-label="SONJU Team and Laboratory Snapshot">
+            <div class="hero-card__photo">
+              <img
+                src="assets/images/team-group-hero.jpg"
+                alt="SONJU Metrology Solutions Inc. team members in dark green, bright green, and grey uniforms"
+              >
+              <div class="hero-card__caption">
+                <span>SONJU Metrology Solutions Team</span>
+                <span class="hero-card__status">
+                  <span class="hero-card__pulse" aria-hidden="true"></span>
+                  Active Scope
+                </span>
+              </div>
             </div>
             <div class="hero-specs">
               <div class="hero-spec">
@@ -254,6 +255,15 @@
                 <div class="about-fact__value">PhilGEPS Platinum Member</div>
               </div>
             </div>
+
+            <figure class="about-photo">
+              <img
+                src="assets/images/about-lab.jpg"
+                alt="SONJU calibration specialist operating high-frequency metrology instruments in the laboratory"
+                loading="lazy"
+              >
+              <figcaption>Precision laboratory operations at SONJU Metrology Solutions Inc., Biñan City, Laguna.</figcaption>
+            </figure>
           </div>
 
           <div class="mv-stack">
@@ -328,6 +338,19 @@
               the Department of Trade and Industry – Philippine Accreditation Bureau (DTI-PAB), confirming
               technical competence, quality management, and measurement traceability.
             </p>
+            <button
+              type="button"
+              class="cert-card__scan"
+              data-cert-src="assets/images/cert-iso-17025.jpg"
+              data-cert-title="DTI-PAB Certificate of Accreditation — ISO/IEC 17025:2017 (LA-2010-304B)"
+            >
+              <img
+                src="assets/images/cert-iso-17025.jpg"
+                alt="DTI-PAB ISO/IEC 17025:2017 Certificate of Accreditation for SONJU Metrology Solutions Inc."
+                loading="lazy"
+              >
+              <span class="cert-card__scan-label">Click to View Certificate</span>
+            </button>
             <dl class="cert-meta">
               <div class="cert-meta__item">
                 <dt>Accreditation No.</dt>
@@ -362,6 +385,19 @@
               calibration laboratories under the Department of Science and Technology (DOST), operating
               under a Laboratory Quality Management System anchored on PNS ISO/IEC 17025:2017.
             </p>
+            <button
+              type="button"
+              class="cert-card__scan"
+              data-cert-src="assets/images/cert-dost-onelab.jpg"
+              data-cert-title="DOST OneLab Certificate of Membership (No. 2023-ML-02)"
+            >
+              <img
+                src="assets/images/cert-dost-onelab.jpg"
+                alt="DOST OneLab Certificate of Membership for SONJU Metrology Solutions Inc."
+                loading="lazy"
+              >
+              <span class="cert-card__scan-label">Click to View Certificate</span>
+            </button>
             <dl class="cert-meta">
               <div class="cert-meta__item">
                 <dt>Certificate No.</dt>
@@ -443,6 +479,18 @@
           </p>
         </div>
 
+        <figure class="team-hero-banner">
+          <img
+            src="assets/images/team-group-hero.jpg"
+            alt="Full SONJU Metrology Solutions team standing together in official dark green, bright green, and grey uniforms"
+            loading="lazy"
+          >
+          <figcaption>
+            <span><strong>SONJU Metrology Solutions Inc.</strong> — Engineering, Calibration, Service Counseling &amp; Admin Teams</span>
+            <span class="mono">Laguna HQ · Cebu Satellite Lab</span>
+          </figcaption>
+        </figure>
+
         <div class="pillars-row">
           <article class="pillar-card">
             <h3>Quality First</h3>
@@ -516,6 +564,22 @@
             family medical assistance, and active team wellness programs.
           </p>
         </div>
+
+        <div class="wellness-gallery">
+          <figure class="wellness-photo">
+            <img src="assets/images/wellness-1.jpg" alt="SONJU employees enjoying active group wellness session" loading="lazy">
+            <figcaption>Active Fitness &amp; Team Energy</figcaption>
+          </figure>
+          <figure class="wellness-photo">
+            <img src="assets/images/wellness-2.jpg" alt="SONJU staff participating in Zumba and stretching activities" loading="lazy">
+            <figcaption>Zumba &amp; Group Wellness Sessions</figcaption>
+          </figure>
+          <figure class="wellness-photo">
+            <img src="assets/images/wellness-3.jpg" alt="SONJU team members during workplace yoga and wellness exercises" loading="lazy">
+            <figcaption>Yoga &amp; Stress Management</figcaption>
+          </figure>
+        </div>
+
         <div id="benefits-grid" class="benefits-grid"></div>
       </div>
     </section>
@@ -835,13 +899,8 @@
       <div class="footer-grid">
         <div>
           <div class="brand" style="color:#fff;">
-            <span class="brand__mark" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="9.5" stroke="#4ADE80" stroke-width="1.6"/>
-                <path d="M12 2.5a4.75 4.75 0 0 1 0 9.5 4.75 4.75 0 0 0 0 9.5" stroke="#C6CECA" stroke-width="1.6"/>
-                <circle cx="12" cy="7.25" r="1.4" fill="#4ADE80"/>
-                <circle cx="12" cy="16.75" r="1.4" fill="#FFFFFF"/>
-              </svg>
+            <span class="brand__mark">
+              <img src="assets/images/sonju-logo.jpg" alt="SONJU Metrology Solutions logo">
             </span>
             <span class="brand__text">
               <span class="brand__name" style="color:#fff;">SONJU Metrology</span>
@@ -894,6 +953,19 @@
       </div>
     </div>
   </footer>
+
+  <!-- Certificate Preview Lightbox Modal -->
+  <div id="cert-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="cert-lightbox-title" hidden>
+    <div class="lightbox__dialog">
+      <div class="lightbox__header">
+        <h3 id="cert-lightbox-title">Certificate Preview</h3>
+        <button id="cert-lightbox-close" type="button" class="faq-bot__close" aria-label="Close certificate preview">×</button>
+      </div>
+      <div class="lightbox__body">
+        <img id="cert-lightbox-img" src="" alt="">
+      </div>
+    </div>
+  </div>
 
   <!-- ======================================================================
        FLOATING SIMPLE FAQ BOT ("SONJU MetroBot")

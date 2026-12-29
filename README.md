@@ -17,6 +17,8 @@ An improved, modular **HTML, CSS, JavaScript (ES Modules), and Supabase (Postgre
 sonju-metrology-web/
 ├── index.html                      # Public site (all 14 sections + floating FAQ bot)
 ├── admin.html                      # Staff Admin Portal (Supabase PostgreSQL / Demo CRUD)
+├── assets/
+│   └── images/                     # Optimized SONJU logo, team photos, portraits, certs, lab & wellness photos
 ├── css/
 │   ├── tokens.css                  # Color palette, typography, spacing, radii, shadows
 │   ├── base.css                    # Reset, accessibility, buttons, badges, forms

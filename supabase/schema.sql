@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS public.services (
   title text NOT NULL CHECK (char_length(trim(title)) > 0),
   summary text NOT NULL CHECK (char_length(trim(summary)) > 0),
   highlights text[] NOT NULL DEFAULT '{}',
+  image_url text NOT NULL DEFAULT '',
   sort_order integer NOT NULL DEFAULT 0,
   created_at timestamptz NOT NULL DEFAULT timezone('utc', now()),
   updated_at timestamptz NOT NULL DEFAULT timezone('utc', now())
@@ -106,6 +107,7 @@ CREATE TABLE IF NOT EXISTS public.team_members (
     )
   ),
   bio text NOT NULL DEFAULT '',
+  photo_url text NOT NULL DEFAULT '',
   sort_order integer NOT NULL DEFAULT 0,
   created_at timestamptz NOT NULL DEFAULT timezone('utc', now()),
   UNIQUE (full_name, role)
