@@ -1,0 +1,23 @@
+{
+  "name": "sonju-metrology-web",
+  "version": "1.0.0",
+  "description": "Improved, modular HTML/CSS/JS + Supabase (PostgreSQL) web platform for SONJU Metrology Solutions Inc.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python -m http.server 4173"
+  },
+  "keywords": [
+    "sonju",
+    "metrology",
+    "calibration",
+    "iso-17025",
+    "supabase",
+    "postgresql",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "license": "UNLICENSED",
+  "private": true
+}

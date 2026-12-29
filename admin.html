@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — SONJU Metrology Solutions Inc.</title>
+  <meta name="theme-color" content="#0B301E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+  <div class="tri-stripe" aria-hidden="true"></div>
+
+  <header class="admin-hero">
+    <div class="container admin-hero__row">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.4rem;">
+          <span class="mono" style="font-size:0.72rem;color:#4ADE80;letter-spacing:0.08em;text-transform:uppercase;">
+            SONJU Metrology Solutions Inc.
+          </span>
+          <span id="admin-mode-badge" class="badge badge--grey">Loading...</span>
+        </div>
+        <h1>Staff Admin Portal</h1>
+        <p>Manage RFQs, FAQ Bot knowledge base, calibration scope, and subscribers in Supabase (PostgreSQL).</p>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+        <a class="btn btn--outline-light btn--sm" href="index.html">← Back to Public Site</a>
+        <button id="admin-reset-demo-btn" type="button" class="btn btn--outline-light btn--sm" hidden>
+          Reset Demo Data
+        </button>
+        <button id="admin-signout-btn" type="button" class="btn btn--primary btn--sm" hidden>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Auth / Mode Gate -->
+    <section id="admin-auth-section" class="admin-auth-card" aria-label="Admin Access">
+      <h2>Admin Access</h2>
+      <p id="admin-auth-subtitle" class="admin-auth-card__sub"></p>
+
+      <form id="admin-auth-form" class="admin-auth-form">
+        <div class="field">
+          <label for="admin-email">Staff Email</label>
+          <input id="admin-email" name="email" type="email" required autocomplete="username" placeholder="admin@sonju.ph">
+        </div>
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn--primary">Sign In with Supabase Auth</button>
+        <div id="admin-auth-feedback" class="form-feedback" role="alert"></div>
+      </form>
+
+      <button id="demo-login-btn" type="button" class="btn btn--primary" style="width:100%;" hidden>
+        Enter Local Demo Admin Mode
+      </button>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <section id="admin-dashboard-section" hidden>
+      <div id="admin-notice" class="admin-notice" role="status" aria-live="polite" hidden></div>
+
+      <div class="admin-kpis">
+        <article class="kpi-card kpi-card--accent">
+          <div class="kpi-card__label">Inquiries / RFQs</div>
+          <div id="kpi-inquiries" class="kpi-card__value">0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-card__label">FAQ Bot Entries</div>
+          <div id="kpi-faqs" class="kpi-card__value">0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-card__label">Calibration Scope</div>
+          <div id="kpi-capabilities" class="kpi-card__value">0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-card__label">Subscribers</div>
+          <div id="kpi-subscribers" class="kpi-card__value">0</div>
+        </article>
+      </div>
+
+      <div id="admin-tabs" class="admin-tabs" role="tablist" aria-label="Admin collections"></div>
+      <div id="admin-panel" class="admin-panel"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/adminMain.js"></script>
+</body>
+</html>

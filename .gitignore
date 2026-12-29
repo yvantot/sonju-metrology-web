@@ -1,0 +1,16 @@
+# Dependencies & local overrides
+node_modules/
+.env
+.env.local
+js/config.local.js
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+
+# Test / verification artifacts
+coverage/
+tmp/
+*.log

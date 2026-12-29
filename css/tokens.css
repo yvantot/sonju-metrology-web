@@ -1,0 +1,96 @@
+/* ==========================================================================
+   SONJU Metrology Solutions Inc. — Design Tokens
+   Color Composition:
+     - Deep Forest Dark Green  (#061D12 -> #196340)  [Authority & Heritage]
+     - Vibrant Emerald Green 💚 (#22C55E / #4ADE80)   [Precision Accent & Energy]
+     - Cool Metallic Grey   🩶 (#1B221F -> #F1F4F2)   [Laboratory Clarity & Steel]
+   ========================================================================== */
+
+:root {
+  /* Dark Green Core */
+  --green-950: #061d12;
+  --green-900: #0b301e;
+  --green-800: #11472d;
+  --green-700: #196340;
+  --green-600: #1f7a4f;
+
+  /* Vibrant Green Accent (💚) */
+  --accent-700: #15803d;
+  --accent-600: #16a34a;
+  --accent-500: #22c55e;
+  --accent-400: #4ade80;
+  --accent-200: #bbf7d0;
+  --accent-100: #dcfce7;
+  --accent-50: #f0fdf4;
+
+  /* Cool Metallic Grey Scale (🩶) */
+  --grey-950: #111614;
+  --grey-900: #1b221f;
+  --grey-800: #2c3531;
+  --grey-700: #3e4844;
+  --grey-600: #5a6661;
+  --grey-500: #7b8782;
+  --grey-400: #9ca7a2;
+  --grey-300: #c6ceca;
+  --grey-200: #dfe5e2;
+  --grey-100: #f1f4f2;
+  --grey-50: #f8faf9;
+  --surface: #ffffff;
+
+  /* Semantic Status Colors */
+  --status-success-bg: #dcfce7;
+  --status-success-fg: #14532d;
+  --status-warn-bg: #fef3c7;
+  --status-warn-fg: #92400e;
+  --status-danger-bg: #fee2e2;
+  --status-danger-fg: #991b1b;
+  --status-info-bg: #e2e8f0;
+  --status-info-fg: #1e293b;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: clamp(1.75rem, 2.8vw, 2.35rem);
+  --text-4xl: clamp(2.15rem, 4.4vw, 3.35rem);
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --header-height: 76px;
+  --section-pad-y: clamp(3.75rem, 7vw, 5.75rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(6, 29, 18, 0.06);
+  --shadow-sm: 0 4px 12px rgba(6, 29, 18, 0.07);
+  --shadow-md: 0 12px 28px rgba(6, 29, 18, 0.1);
+  --shadow-lg: 0 22px 48px rgba(6, 29, 18, 0.18);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 240ms var(--ease-out);
+}
